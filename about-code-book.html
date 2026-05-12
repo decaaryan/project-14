@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectHub - About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #ffffff;
+            border-bottom: 2px solid #333333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo img {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1a1a1a;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #1a1a1a;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border-radius: 12px;
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #666666;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text {
+            font-size: 1rem;
+            color: #888888;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        /* Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: #1a1a1a;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            width: 60px;
+            height: 60px;
+            background: #1a1a1a;
+            color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .info-content {
+            line-height: 1.8;
+            font-weight: 400;
+            color: #666666;
+        }
+
+        .info-content p {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: #1a1a1a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: #333333;
+            transform: translateY(-2px);
+        }
+
+        /* Social Media Buttons */
+        .social-media-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .social-media-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .social-media-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            background-size: 65%;
+            background-repeat: no-repeat;
+            background-position: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: transparent;
+            text-indent: -9999px;
+        }
+
+        .social-btn:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .instagram-btn {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/1280px-Instagram_icon.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail');
+            background-color: #f0f0f0;
+            border: none;
+        }
+
+        .facebook-btn {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/1280px-Facebook_Logo_%282019%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail');
+            background-color: #1877F2;
+            border: none;
+        }
+
+        .tiktok-btn {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Tiktok_icon.svg/3840px-Tiktok_icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail');
+            background-color: #000000;
+            border: none;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e8e8e8;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Coming Soon Section */
+        .coming-soon-section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .coming-soon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .coming-soon-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .coming-soon-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .coming-soon-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+
+        .coming-soon-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .coming-soon-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .coming-soon-text {
+            font-size: 1rem;
+            color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .coming-soon-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        footer a:hover {
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: #ffffff;
+                padding: 1rem;
+                gap: 1rem;
+                border-bottom: 1px solid #e8e8e8;
+                animation: slideDown 0.3s ease-out;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-section {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .coming-soon-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 350px;
+            }
+
+            .social-btn {
+                width: 48px;
+                height: 48px;
+            }
+
+            footer {
+                padding: 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-logo img {
+                width: 30px;
+                height: 30px;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .hero-section {
+                padding: 2rem 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-title {
+                font-size: 1.6rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .info-title {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .map-container {
+                height: 250px;
+            }
+
+            .coming-soon-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .coming-soon-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .coming-soon-icon {
+                font-size: 2.5rem;
+            }
+
+            .coming-soon-title {
+                font-size: 1.3rem;
+            }
+
+            .social-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 0.7rem;
+            }
+
+            footer {
+                padding: 1rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-logo">
+            <img src="assets/logo.jpg" alt="ProjectHub Logo">
+            ProjectHub
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="landing-page.html#projects">Buy Projects</a></li>
+            <li><a href="materials-listing.html">Buy Materials</a></li>
+            <li><a href="about-code-book.html">Codes & Books</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">About ProjectHub Nepal</h1>
+            <p class="hero-subtitle">Empowering Innovation Through Technology</p>
+            <p class="hero-text">Your gateway to robotics, IoT, and cutting-edge technology education</p>
+        </section>
+
+        <!-- Coming Soon Section -->
+        <section class="coming-soon-section">
+            <h2 class="section-title">Coming Soon</h2>
+            <div class="coming-soon-grid">
+                <!-- E-Books Card -->
+                <div class="coming-soon-card">
+                    <div class="coming-soon-icon">E-BOOKS</div>
+                    <h3 class="coming-soon-title">E-Books & Guides</h3>
+                    <p class="coming-soon-text">Comprehensive digital guides and e-books covering robotics, Arduino programming, IoT fundamentals, and advanced automation techniques.</p>
+                    <span class="coming-soon-badge">COMING SOON</span>
+                </div>
+
+                <!-- Courses Card -->
+                <div class="coming-soon-card">
+                    <div class="coming-soon-icon">COURSES</div>
+                    <h3 class="coming-soon-title">Online Courses</h3>
+                    <p class="coming-soon-text">Structured online learning paths from beginner to advanced level. Master robotics, IoT, embedded systems, and AI with hands-on projects.</p>
+                    <span class="coming-soon-badge">COMING SOON</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <!-- Organization Info -->
+            <div class="info-card">
+                <div class="info-icon">01</div>
+                <h2 class="info-title">Company Details</h2>
+                <div class="info-content">
+                    <p><strong>Project Hub Nepal (Pvt.) Ltd.</strong></p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; line-height: 1.8;">
+                        <strong>Address:</strong><br>
+                        Butwal Chauraha, Butwal-10,<br>
+                        Rupandehi, Nepal
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="info-card">
+                <div class="info-icon">02</div>
+                <h2 class="info-title">Contact Details</h2>
+                <div class="info-content">
+                    <p><strong>Phone Numbers:</strong></p>
+                    <p style="font-size: 1rem; font-weight: 600; margin-top: 0.5rem;">+977-98XXXXXXXX</p>
+                    <p style="font-size: 1rem; font-weight: 600; margin-top: 0.3rem;">+977-97XXXXXXXX</p>
+                    <p style="margin-top: 1rem;"><strong>Email:</strong></p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">projecthubnp@gmail.com</p>
+                    <a href="tel:+977-71-544123" class="contact-link">Call Now</a>
+                    
+                    <div class="social-media-section">
+                        <span class="social-media-label">Follow Us On:</span>
+                        <div class="social-media-buttons">
+                            <a href="https://www.instagram.com/projecthubnp" target="_blank" class="social-btn instagram-btn" title="Follow on Instagram">IG</a>
+                            <a href="https://www.facebook.com/projecthubnp" target="_blank" class="social-btn facebook-btn" title="Follow on Facebook">FB</a>
+                            <a href="https://www.tiktok.com/@projecthubnp" target="_blank" class="social-btn tiktok-btn" title="Follow on TikTok">TK</a>
+                        </div>
+                    </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <h2 class="section-title">Our Location</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps?q=27.685621657787404,83.4657939693254&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ProjectHub Nepal. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
