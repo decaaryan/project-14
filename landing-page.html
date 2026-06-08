@@ -49,6 +49,14 @@
             border-radius: 8px;
         }
 
+        a.nav-logo {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         .nav-links {
             display: flex;
             gap: 2rem;
@@ -436,10 +444,10 @@
 <body>
     <!-- Navbar -->
     <nav>
-        <div class="nav-logo">
+        <a href="landing-page.html" class="nav-logo">
             <img src="assets/logo.jpg" alt="ProjectHub Logo">
             ProjectHub
-        </div>
+        </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="#projects">Buy Projects</a></li>
             <li><a href="#materials">Buy Materials</a></li>

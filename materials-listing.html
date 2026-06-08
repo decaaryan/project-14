@@ -49,6 +49,14 @@
             border-radius: 8px;
         }
 
+            a.nav-logo {
+                text-decoration: none;
+                color: inherit;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
         .nav-links {
             display: flex;
             gap: 2rem;
@@ -692,10 +700,10 @@
 <body>
     <!-- Navbar -->
     <nav>
-        <div class="nav-logo">
+        <a href="landing-page.html" class="nav-logo">
             <img src="assets/logo.jpg" alt="ProjectHub Logo">
             ProjectHub
-        </div>
+        </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="projects-listing.html">Buy Projects</a></li>
             <li><a href="landing-page.html#materials">Buy Materials</a></li>
@@ -760,70 +768,70 @@
                 name: "Arduino UNO Board",
                 price: 1200,
                 description: "Popular Arduino microcontroller board for beginners and projects",
-                image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=300&fit=crop"
+                image: "assets/material-images/m1.png"
             },
             {
                 id: 2,
                 name: "Jumper Wires Pack (40pc)",
                 price: 150,
                 description: "Assorted jumper wires for breadboard connections",
-                image: "https://images.unsplash.com/photo-1610702596007-11502861dcfa?w=400&h=300&fit=crop"
+                image: "assets/material-images/m2.png"
             },
             {
                 id: 3,
                 name: "IR Sensor Module",
                 price: 180,
                 description: "Infrared sensor for line tracking and obstacle detection",
-                image: "https://images.unsplash.com/photo-1591405351990-ef3a74cd9d7f?w=400&h=300&fit=crop"
+                image: "assets/material-images/m3.png"
             },
             {
                 id: 4,
                 name: "Servo Motor SG90",
                 price: 280,
                 description: "9g micro servo motor for robotics applications",
-                image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop"
+                image: "assets/material-images/m4.png"
             },
             {
                 id: 5,
                 name: "DC Motor 6V",
                 price: 220,
                 description: "High-speed DC motor for robot movement",
-                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop"
+                image: "assets/material-images/m5.png"
             },
             {
                 id: 6,
                 name: "Ultrasonic Sensor HC-SR04",
                 price: 350,
                 description: "Distance measurement sensor for obstacle avoidance",
-                image: "https://images.unsplash.com/photo-1628873649417-3dd0c9e34c60?w=400&h=300&fit=crop"
+                image: "assets/material-images/m6.png"
             },
             {
                 id: 7,
                 name: "Breadboard (400 tie-points)",
                 price: 250,
                 description: "Solderless breadboard for circuit prototyping",
-                image: "https://images.unsplash.com/photo-1518694712202-898e4eae9d2f?w=400&h=300&fit=crop"
+                image: "assets/material-images/m7.png"
             },
             {
                 id: 8,
                 name: "LED Assortment Kit",
                 price: 120,
                 description: "Variety of colored LEDs for projects (50pc)",
-                image: "https://images.unsplash.com/photo-1636466497937-a100eaf2913f?w=400&h=300&fit=crop"
+                image: "assets/material-images/m8.png"
             },
             {
                 id: 9,
                 name: "Resistor Assortment",
                 price: 80,
                 description: "Common resistor values pack (100+ pieces)",
-                image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop"
+                image: "assets/material-images/m9.png"
             },
             {
                 id: 10,
                 name: "9V Battery with Connector",
                 price: 200,
                 description: "Reliable power source for robotics projects",
-                image: "https://images.unsplash.com/photo-1572549832835-b787fb32f6e8?w=400&h=300&fit=crop"
+                image: "assets/material-images/m10.png"
             }
         ];
 
@@ -1033,6 +1041,16 @@
         document.getElementById('checkoutBtn').addEventListener('click', () => {
             if (cart.length > 0) {
                 const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const order = {
+                    id: 'ord_' + Date.now(),
+                    source: 'materials',
+                    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
+                    total,
+                    timestamp: new Date().toISOString()
+                };
+                if (typeof saveOrder === 'function') {
+                    try { saveOrder(order); } catch (e) { console.error('saveOrder error', e); }
+                }
                 alert(`Checkout Successful!\nTotal: Rs. ${total.toLocaleString()}\n\nThank you for your purchase!`);
                 cart = [];
                 updateCart();
@@ -1074,5 +1092,6 @@
         `;
         document.head.appendChild(style);
     </script>
+    <script src="assets/js/orders.js"></script>
 </body>
 </html>

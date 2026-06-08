@@ -49,6 +49,14 @@
             border-radius: 8px;
         }
 
+        a.nav-logo {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         .nav-links {
             display: flex;
             gap: 2rem;
@@ -175,6 +183,29 @@
             color: #666666;
             font-weight: 400;
         }
+
+        /* Simple left-aligned kit headings */
+        .kit-block {
+            margin-bottom: 2.5rem;
+        }
+
+        .kit-heading {
+            text-align: left;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+            margin: 1.5rem 0 0.75rem 0;
+            padding-left: 6px;
+            border-left: 6px solid #667eea;
+            padding-left: 14px;
+        }
+
+        .kit-heading.small-gap {
+            margin-top: 1rem;
+        }
+
+        /* (Kit section heading styles removed to simplify layout) */
 
 
 
@@ -570,6 +601,15 @@
             transition: opacity 0.3s ease;
         }
 
+        .footer-note {
+            display: block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
         footer a:hover {
             opacity: 0.7;
         }
@@ -707,10 +747,10 @@
 <body>
     <!-- Navbar -->
     <nav>
-        <div class="nav-logo">
+        <a href="landing-page.html" class="nav-logo">
             <img src="assets/logo.jpg" alt="ProjectHub Logo">
             ProjectHub
-        </div>
+        </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="landing-page.html#projects">Buy Projects</a></li>
             <li><a href="materials-listing.html">Buy Materials</a></li>
@@ -732,9 +772,20 @@
             <p class="page-subtitle">Browse and purchase amazing projects</p>
         </div>
 
-        <!-- Products Grid -->
-        <div class="products-grid" id="productsGrid">
-            <!-- Products will be inserted here by JavaScript -->
+        <!-- Kit groups -->
+        <div class="kit-block">
+            <h2 class="kit-heading">SINGLE KIT PROJECTS:</h2>
+            <div class="products-grid" id="singleGrid"></div>
+        </div>
+
+        <div class="kit-block">
+            <h2 class="kit-heading">DOUBLE KIT PRODUCTS:</h2>
+            <div class="products-grid" id="doubleGrid"></div>
+        </div>
+
+        <div class="kit-block">
+            <h2 class="kit-heading">TRIPLE KIT PRODUCTS:</h2>
+            <div class="products-grid" id="tripleGrid"></div>
         </div>
     </div>
 
@@ -766,122 +817,34 @@
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 ProjectHub. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        <p class="footer-note">Note: The image here is for reference and the product may slightly vary; please contact the seller.</p>
     </footer>
 
     <script>
-        // Products Data
+        // Products Data - replaced with user's kit listings and categories
         const products = [
-            {
-                id: 1,
-                name: "Arduino Robot Car Kit",
-                price: 4500,
-                description: "Complete robot car kit with sensors and motors",
-                image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop"
-            },
-            {
-                id: 2,
-                name: "Smart Home Automation Kit",
-                price: 8999,
-                description: "IoT based home automation system",
-                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop"
-            },
-            {
-                id: 3,
-                name: "Weather Station Project",
-                price: 3200,
-                description: "Build your own weather monitoring system",
-                image: "https://images.unsplash.com/photo-1628873649417-3dd0c9e34c60?w=400&h=300&fit=crop"
-            },
-            {
-                id: 4,
-                name: "Line Following Robot",
-                price: 2999,
-                description: "Advanced line tracking autonomous robot",
-                image: "https://images.unsplash.com/photo-1518694712202-898e4eae9d2f?w=400&h=300&fit=crop"
-            },
-            {
-                id: 5,
-                name: "RFID Door Lock System",
-                price: 5500,
-                description: "Smart RFID based access control",
-                image: "https://images.unsplash.com/photo-1636466497937-a100eaf2913f?w=400&h=300&fit=crop"
-            },
-            {
-                id: 6,
-                name: "Obstacle Avoiding Robot",
-                price: 3899,
-                description: "Intelligent obstacle detection and avoidance",
-                image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop"
-            },
-            {
-                id: 7,
-                name: "Temperature Alert System",
-                price: 2500,
-                description: "Real-time temperature monitoring and alerts",
-                image: "https://images.unsplash.com/photo-1572549832835-b787fb32f6e8?w=400&h=300&fit=crop"
-            },
-            {
-                id: 8,
-                name: "Motion Sensor Light",
-                price: 1999,
-                description: "PIR sensor based automatic lighting system",
-                image: "https://images.unsplash.com/photo-1565108920326-eb12b0b87d6a?w=400&h=300&fit=crop"
-            },
-            {
-                id: 9,
-                name: "Digital Door Bell",
-                price: 3500,
-                description: "Smart wireless doorbell with camera",
-                image: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=400&h=300&fit=crop"
-            },
-            {
-                id: 10,
-                name: "Bluetooth Controlled Car",
-                price: 4200,
-                description: "App controlled RC car with Bluetooth",
-                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=300&fit=crop"
-            },
-            {
-                id: 11,
-                name: "Water Level Controller",
-                price: 2800,
-                description: "Automatic water tank level monitoring",
-                image: "https://images.unsplash.com/photo-1581091160562-40aa08e2c925?w=400&h=300&fit=crop"
-            },
-            {
-                id: 12,
-                name: "Gas Leak Detector",
-                price: 3600,
-                description: "Real-time gas detection and alert system",
-                image: "https://images.unsplash.com/photo-1591405351990-ef3a74cd9d7f?w=400&h=300&fit=crop"
-            },
-            {
-                id: 13,
-                name: "Greenhouse Controller",
-                price: 6500,
-                description: "Automated greenhouse environment control",
-                image: "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=300&fit=crop"
-            },
-            {
-                id: 14,
-                name: "Traffic Light System",
-                price: 2200,
-                description: "Programmable traffic signal control",
-                image: "https://images.unsplash.com/photo-1606933248051-5ce98adc820a?w=400&h=300&fit=crop"
-            },
-            {
-                id: 15,
-                name: "Digital Thermometer",
-                price: 1800,
-                description: "Precision digital temperature measurement",
-                image: "https://images.unsplash.com/photo-1572549832835-b787fb32f6e8?w=400&h=300&fit=crop"
-            }
+            { id: 1, name: "Obstacle Avoiding Car", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p1.png" },
+            { id: 2, name: "Voice Controlled Car", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p2.png" },
+            { id: 3, name: "Bluetooth Controlled Car", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p3.png" },
+            { id: 4, name: "Voice Controlled Light", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p4.png" },
+            { id: 5, name: "Automatic Door / Gate Opening System", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p5.png" },
+            { id: 6, name: "RFID Door Access System", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p6.png" },
+            { id: 7, name: "Keypad Password Door Access System", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p7.png" },
+            { id: 8, name: "Sensor Dustbin", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p8.png" },
+            { id: 9, name: "Bluetooth Controlled Light", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p9.png" },
+
+            { id: 10, name: "Voice & Bluetooth Controlled Car", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p10.png" },
+            { id: 11, name: "Obstacle Avoiding & Bluetooth Controlled Car", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p11.png" },
+            { id: 12, name: "Voice Controlled & Obstacle Avoiding Car", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p12.png" },
+            { id: 13, name: "RFID & Keypad Door Access System", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p13.png" },
+            { id: 14, name: "Voice & Bluetooth Controlled Light", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p14.png" },
+
+            { id: 15, name: "Voice, Obstacle Avoiding & Bluetooth Controlled Car", price: 0, category: 'triple', description: "Triple kit project. Contact for price and details.", image: "assets/product-images/p15.png" }
         ];
 
         let cart = [];
 
         // DOM Elements
-        const productsGrid = document.getElementById('productsGrid');
         const cartBtn = document.getElementById('cartBtn');
         const cartBadge = document.getElementById('cartBadge');
         const cartSidebar = document.getElementById('cartSidebar');
@@ -899,12 +862,21 @@
         cartOverlay.addEventListener('click', closeCart);
         hamburger.addEventListener('click', toggleMenu);
 
-        // Display Products
+        // Display Products grouped under simple headings
         function displayProducts() {
-            productsGrid.innerHTML = '';
+            const singleGrid = document.getElementById('singleGrid');
+            const doubleGrid = document.getElementById('doubleGrid');
+            const tripleGrid = document.getElementById('tripleGrid');
+            singleGrid.innerHTML = '';
+            doubleGrid.innerHTML = '';
+            tripleGrid.innerHTML = '';
+
             products.forEach(product => {
                 const card = createProductCard(product);
-                productsGrid.appendChild(card);
+                if (product.category === 'single') singleGrid.appendChild(card);
+                else if (product.category === 'double') doubleGrid.appendChild(card);
+                else if (product.category === 'triple') tripleGrid.appendChild(card);
+                else singleGrid.appendChild(card);
             });
         }
 
@@ -1084,6 +1056,16 @@
         document.getElementById('checkoutBtn').addEventListener('click', () => {
             if (cart.length > 0) {
                 const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const order = {
+                    id: 'ord_' + Date.now(),
+                    source: 'projects',
+                    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
+                    total,
+                    timestamp: new Date().toISOString()
+                };
+                if (typeof saveOrder === 'function') {
+                    try { saveOrder(order); } catch (e) { console.error('saveOrder error', e); }
+                }
                 alert(`Checkout Successful!\nTotal: Rs. ${total.toLocaleString()}\n\nThank you for your purchase!`);
                 cart = [];
                 updateCart();
@@ -1125,5 +1107,6 @@
         `;
         document.head.appendChild(style);
     </script>
+    <script src="assets/js/orders.js"></script>
 </body>
 </html>
