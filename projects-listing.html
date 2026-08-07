@@ -35,18 +35,19 @@
         }
 
         .nav-logo {
-            font-size: 1.5rem;
+            font-size: 1.65rem;
             font-weight: 700;
             letter-spacing: -0.02em;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
         }
 
         .nav-logo img {
-            width: 35px;
-            height: 35px;
-            border-radius: 8px;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
         }
 
         a.nav-logo {
@@ -769,23 +770,38 @@
         <!-- Page Header -->
         <div class="page-header">
             <h1 class="page-title">Projects</h1>
-            <p class="page-subtitle">Browse and purchase amazing projects</p>
+            <p class="page-subtitle">Browse fully coded kits you only need to assemble.</p>
         </div>
 
         <!-- Kit groups -->
         <div class="kit-block">
-            <h2 class="kit-heading">SINGLE KIT PROJECTS:</h2>
-            <div class="products-grid" id="singleGrid"></div>
+            <h2 class="kit-heading">🚗 Smart Car Project Kits</h2>
+            <div class="products-grid" id="carGrid"></div>
         </div>
 
         <div class="kit-block">
-            <h2 class="kit-heading">DOUBLE KIT PRODUCTS:</h2>
-            <div class="products-grid" id="doubleGrid"></div>
+            <h2 class="kit-heading">💡 Smart Lighting Project Kits</h2>
+            <div class="products-grid" id="lightingGrid"></div>
         </div>
 
         <div class="kit-block">
-            <h2 class="kit-heading">TRIPLE KIT PRODUCTS:</h2>
-            <div class="products-grid" id="tripleGrid"></div>
+            <h2 class="kit-heading">🚪 Smart Door & Gate Automation Kits</h2>
+            <div class="products-grid" id="doorGrid"></div>
+        </div>
+
+        <div class="kit-block">
+            <h2 class="kit-heading">🗑️ Smart Dustbin Project Kits</h2>
+            <div class="products-grid" id="dustbinGrid"></div>
+        </div>
+
+        <div class="kit-block">
+            <h2 class="kit-heading">🚨 Smart Security & Alarm Project Kits</h2>
+            <div class="products-grid" id="securityGrid"></div>
+        </div>
+
+        <div class="kit-block">
+            <h2 class="kit-heading">🌱 Smart Rain & Moisture Detection Kits</h2>
+            <div class="products-grid" id="rainGrid"></div>
         </div>
     </div>
 
@@ -808,7 +824,7 @@
         <div class="cart-footer">
             <div class="cart-total">
                 <span class="cart-total-label">Total:</span>
-                <span class="cart-total-amount" id="cartTotalAmount">Rs. 0</span>
+                <span class="cart-total-amount" id="cartTotalAmount">NPR 0</span>
             </div>
             <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
         </div>
@@ -823,24 +839,88 @@
     <script>
         // Products Data - replaced with user's kit listings and categories
         const products = [
-            { id: 1, name: "Obstacle Avoiding Car", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p1.png" },
-            { id: 2, name: "Voice Controlled Car", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p2.png" },
-            { id: 3, name: "Bluetooth Controlled Car", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p3.png" },
-            { id: 4, name: "Voice Controlled Light", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p4.png" },
-            { id: 5, name: "Automatic Door / Gate Opening System", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p5.png" },
-            { id: 6, name: "RFID Door Access System", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p6.png" },
-            { id: 7, name: "Keypad Password Door Access System", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p7.png" },
-            { id: 8, name: "Sensor Dustbin", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p8.png" },
-            { id: 9, name: "Bluetooth Controlled Light", price: 0, category: 'single', description: "Single kit project. Contact for price and details.", image: "assets/product-images/p9.png" },
+            { id: 1, name: "Tesla Car", price: 3500, category: 'car', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/teslacar.jfif" },
+            { id: 2, name: "Obstacle-Avoiding Car", price: 3750, category: 'car', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/obs-avoid-car.jfif" },
+            { id: 3, name: "Bluetooth & Voice-Controlled Car", price: 3750, category: 'car', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/bluetoothcar.jpeg" },
+            { id: 4, name: "Smart Bluetooth, Voice-Controlled & Obstacle-Avoiding Car", price: 4000, category: 'car', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/bluetooth-obstaclecar.jfif" },
 
-            { id: 10, name: "Voice & Bluetooth Controlled Car", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p10.png" },
-            { id: 11, name: "Obstacle Avoiding & Bluetooth Controlled Car", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p11.png" },
-            { id: 12, name: "Voice Controlled & Obstacle Avoiding Car", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p12.png" },
-            { id: 13, name: "RFID & Keypad Door Access System", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p13.png" },
-            { id: 14, name: "Voice & Bluetooth Controlled Light", price: 0, category: 'double', description: "Double kit project. Contact for price and details.", image: "assets/product-images/p14.png" },
+            { id: 5, name: "Day & Night Sensor Light", price: 2750, category: 'lighting', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/daylightsensor-light.jfif" },
+            { id: 6, name: "Clap-Controlled Light", price: 3000, category: 'lighting', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/clapcontrollight.jfif" },
+            { id: 7, name: "Motion-Detecting Light", price: 3250, category: 'lighting', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/motion-detect-light.jfif" },
+            { id: 8, name: "Voice & Bluetooth-Controlled Light", price: 3250, category: 'lighting', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/voicebluetoothlight.jfif" },
 
-            { id: 15, name: "Voice, Obstacle Avoiding & Bluetooth Controlled Car", price: 0, category: 'triple', description: "Triple kit project. Contact for price and details.", image: "assets/product-images/p15.png" }
+            { id: 9, name: "Ultrasonic Sensor Door", price: 2500, category: 'door', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/ultrasonic-door.jfif" },
+            { id: 10, name: "Motion Sensor Door", price: 2750, category: 'door', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/motiondoor.jpg" },
+            { id: 11, name: "Password-Unlock Door", price: 3250, category: 'door', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/password unlock door.jfif" },
+            { id: 12, name: "RFID-Unlock Door", price: 3250, category: 'door', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/rfid-door.jfif" },
+            { id: 13, name: "RFID & Password-Unlock Door", price: 3750, category: 'door', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/rfid-passwordunlock-door.jfif" },
+
+            { id: 14, name: "Ultrasonic Sensor Dustbin", price: 2500, category: 'dustbin', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/sensor-dustbin.jfif" },
+            { id: 15, name: "Dry & Wet Waste Segregation Dustbin", price: 3000, category: 'dustbin', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/drywet.jfif" },
+
+            { id: 16, name: "Ultrasonic Sensor Anti-Theft Alarm", price: 2000, category: 'security', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/anti-theft-alarm.jfif" },
+            { id: 17, name: "Ultrasonic Sensor Blind Stick", price: 2000, category: 'security', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/smart-stick.jfif" },
+
+            { id: 18, name: "Plant Moisture Detector with Automatic Water Dispenser", price: 2500, category: 'rain', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/automatic-plant-watering.jpg" },
+            { id: 19, name: "Rain Detector Alarm with Automatic Clothes Protector", price: 2750, category: 'rain', description: "Fully coded kit — just assemble and start learning.", image: "assets/product-images/rain-cloth-sensor.jfif" }
         ];
+
+        // Available product image filenames in assets/product-images
+        const productImageFiles = [
+            "anti-theft-alarm.jfif",
+            "bluetooth-obstaclecar.jfif",
+            "clap-control-light.jfif",
+            "daylight-sensor-light.jfif",
+            "drywet.jfif",
+            "motion-detect-light.jfif",
+            "obs-avoid-car.jfif",
+            "password unlock door.jfif",
+            "rain-cloth-sensor.jfif",
+            "rfid-door.jfif",
+            "rfid-passwordunlock-door.jfif",
+            "sensor-dustbin.jfif",
+            "smart-stick.jfif",
+            "teslacar.jfif",
+            "ultrasonic-door.jfif",
+            "voicebluetoothlight.jfif"
+        ];
+
+        // Helper to normalize strings for matching
+        function slug(str) {
+            return String(str).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        }
+
+        // Try to find the best matching image file for a product
+        function findImageForProduct(product) {
+            const pname = slug(product.name);
+            // Exact token match: every token in filename must appear in product name
+            for (const file of productImageFiles) {
+                const nameWithoutExt = file.replace(/\.[^/.]+$/, '');
+                const fileSlug = slug(nameWithoutExt);
+                const tokens = fileSlug.split(/\s+/).filter(t => t);
+                if (tokens.length > 0 && tokens.every(tok => pname.includes(tok))) {
+                    return 'assets/product-images/' + file;
+                }
+            }
+
+            // Fallback: any meaningful token (length>3) from filename appears in product name
+            for (const file of productImageFiles) {
+                const nameWithoutExt = file.replace(/\.[^/.]+$/, '');
+                const tokens = slug(nameWithoutExt).split(/\s+/).filter(t => t.length > 3);
+                if (tokens.some(tok => pname.includes(tok))) {
+                    return 'assets/product-images/' + file;
+                }
+            }
+
+            return product.image || 'assets/logo.jpg';
+        }
+
+        // Assign images to products where a better match exists in the folder
+        products.forEach(p => {
+            if (!p.image || p.image.includes('logo.jpg') || p.image.trim() === '') {
+                p.image = findImageForProduct(p);
+            }
+        });
 
         let cart = [];
 
@@ -864,19 +944,29 @@
 
         // Display Products grouped under simple headings
         function displayProducts() {
-            const singleGrid = document.getElementById('singleGrid');
-            const doubleGrid = document.getElementById('doubleGrid');
-            const tripleGrid = document.getElementById('tripleGrid');
-            singleGrid.innerHTML = '';
-            doubleGrid.innerHTML = '';
-            tripleGrid.innerHTML = '';
+            const carGrid = document.getElementById('carGrid');
+            const lightingGrid = document.getElementById('lightingGrid');
+            const doorGrid = document.getElementById('doorGrid');
+            const dustbinGrid = document.getElementById('dustbinGrid');
+            const securityGrid = document.getElementById('securityGrid');
+            const rainGrid = document.getElementById('rainGrid');
+
+            carGrid.innerHTML = '';
+            lightingGrid.innerHTML = '';
+            doorGrid.innerHTML = '';
+            dustbinGrid.innerHTML = '';
+            securityGrid.innerHTML = '';
+            rainGrid.innerHTML = '';
 
             products.forEach(product => {
                 const card = createProductCard(product);
-                if (product.category === 'single') singleGrid.appendChild(card);
-                else if (product.category === 'double') doubleGrid.appendChild(card);
-                else if (product.category === 'triple') tripleGrid.appendChild(card);
-                else singleGrid.appendChild(card);
+                if (product.category === 'car') carGrid.appendChild(card);
+                else if (product.category === 'lighting') lightingGrid.appendChild(card);
+                else if (product.category === 'door') doorGrid.appendChild(card);
+                else if (product.category === 'dustbin') dustbinGrid.appendChild(card);
+                else if (product.category === 'security') securityGrid.appendChild(card);
+                else if (product.category === 'rain') rainGrid.appendChild(card);
+                else carGrid.appendChild(card);
             });
         }
 
@@ -891,7 +981,7 @@
                 <div class="product-info">
                     <div class="product-name">${product.name}</div>
                     <div class="product-description">${product.description}</div>
-                    <div class="product-price">Rs. ${product.price.toLocaleString()}</div>
+                    <div class="product-price">NPR ${product.price.toLocaleString()}</div>
                     <div class="quantity-selector">
                         <button class="qty-btn" onclick="decreaseQty(event)">-</button>
                         <input type="number" class="qty-input" value="1" min="1" max="99">
@@ -971,7 +1061,7 @@
                     </div>
                     <div class="cart-item-details">
                         <div class="cart-item-name">${item.name}</div>
-                        <div class="cart-item-price">Rs. ${item.price.toLocaleString()}</div>
+                        <div class="cart-item-price">NPR ${item.price.toLocaleString()}</div>
                         <div class="cart-item-qty">
                             <button onclick="updateCartQty(${item.id}, -1)">−</button>
                             <span>${item.quantity}</span>
@@ -1006,7 +1096,7 @@
         // Update Cart Total
         function updateCartTotal() {
             const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            document.getElementById('cartTotalAmount').textContent = 'Rs. ' + total.toLocaleString();
+            document.getElementById('cartTotalAmount').textContent = 'NPR ' + total.toLocaleString();
         }
 
         // Cart Functions
@@ -1066,7 +1156,7 @@
                 if (typeof saveOrder === 'function') {
                     try { saveOrder(order); } catch (e) { console.error('saveOrder error', e); }
                 }
-                alert(`Checkout Successful!\nTotal: Rs. ${total.toLocaleString()}\n\nThank you for your purchase!`);
+                alert(`Checkout Successful!\nTotal: NPR ${total.toLocaleString()}\n\nThank you for your purchase!`);
                 cart = [];
                 updateCart();
                 closeCart();
