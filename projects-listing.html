@@ -369,6 +369,10 @@
         .buy-now-btn {
             background: #1a1a1a;
             color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .buy-now-btn:hover {
@@ -754,7 +758,6 @@
         </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="landing-page.html#projects">Buy Projects</a></li>
-            <li><a href="materials-listing.html">Buy Materials</a></li>
             <li><a href="about-code-book.html">Codes & Books</a></li>
         </ul>
 
@@ -989,7 +992,7 @@
                     </div>
                     <div class="product-actions">
                         <button class="add-to-cart-btn" onclick="addToCart(event, ${product.id})">Add to Cart</button>
-                        <button class="buy-now-btn" onclick="buyNow(event, ${product.id})">Buy Now</button>
+                        <a class="buy-now-btn" href="https://forms.gle/XK9JMRk2TR64xfDS6" target="_blank" rel="noopener noreferrer">Buy Now</a>
                     </div>
                 </div>
             `;
@@ -1143,23 +1146,11 @@
         }
 
         // Checkout
+        const orderFormUrl = 'https://forms.gle/XK9JMRk2TR64xfDS6';
+
         document.getElementById('checkoutBtn').addEventListener('click', () => {
             if (cart.length > 0) {
-                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-                const order = {
-                    id: 'ord_' + Date.now(),
-                    source: 'projects',
-                    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
-                    total,
-                    timestamp: new Date().toISOString()
-                };
-                if (typeof saveOrder === 'function') {
-                    try { saveOrder(order); } catch (e) { console.error('saveOrder error', e); }
-                }
-                alert(`Checkout Successful!\nTotal: NPR ${total.toLocaleString()}\n\nThank you for your purchase!`);
-                cart = [];
-                updateCart();
-                closeCart();
+                window.open(orderFormUrl, '_blank', 'noopener');
             }
         });
 

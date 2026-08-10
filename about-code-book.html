@@ -18,6 +18,9 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: #ffffff;
             color: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Navbar */
@@ -119,8 +122,8 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 2rem;
-        }
+            padding: 2rem;            flex: 1;
+            min-height: calc(100vh - 14rem);        }
 
         /* Hero Section */
         .hero-section {
@@ -600,7 +603,6 @@
         </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="landing-page.html#projects">Buy Projects</a></li>
-            <li><a href="materials-listing.html">Buy Materials</a></li>
             <li><a href="about-code-book.html">Codes & Books</a></li>
         </ul>
         <div class="hamburger" id="hamburger">
