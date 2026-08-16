@@ -1,0 +1,24 @@
+# Robots.txt for Project Hub Nepal
+# Allow all bots to crawl and index
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+
+# Crawl delay and rate limiting (optional)
+Crawl-delay: 1
+
+# Specific rules for Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0.5
+
+# Specific rules for Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Sitemaps
+Sitemap: https://www.projecthub.com.np/sitemap.xml
