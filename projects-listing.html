@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buy Arduino Projects & IoT Kits | Project Hub Nepal | ProjectHubNP</title>
-    <meta name="description" content="Buy Arduino projects, IoT kits, robotics solutions, and sensor kits at Project Hub Nepal. Explore the complete ProjectHubNP project catalog with best prices in Nepal.">
-    <meta name="keywords" content="buy Arduino projects Nepal, IoT kits, robotics projects, smart home systems, Project Hub Nepal projects, ProjectHubNP products, electronics kits">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+    <meta name="description" content="Buy Arduino projects, IoT kits, robotics solutions, sensor kits, and smart automation projects from Project Hub Nepal, ProjectHubNP and Project Hub NP.">
+    <meta name="keywords" content="Project Hub Nepal, Projecthub Nepal, ProjectHub Nepal, project hub nepal, projecthub nepal, PROJECT HUB NEPAL, ProjectHubNP, projecthubnp, project hub np, Project Hub NP, ProjectHub NP, projecthub np, Project Hub Nepal official, ProjectHub Nepal official, ProjectHubNP Nepal, Project Hub Nepal website, Project Hub Nepal products, Project Hub Nepal store, ProjectHubNP store, Project Hub NP projects, buy Arduino projects Nepal, buy Arduino kits Nepal, Arduino projects for sale Nepal, ProjectHubNP Arduino projects, IoT kits Nepal, IoT projects Nepal, robotics projects Nepal, robotics kits Nepal, smart home systems Nepal, automation projects Nepal, sensor kits Nepal, electronics kits Nepal, embedded systems projects">
     <meta name="author" content="Project Hub Nepal">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://www.projecthub.com.np/projects-listing.html">
@@ -773,7 +774,73 @@
                 font-size: 0.75rem;
             }
         }
+        :root {
+            --glass-white: rgba(255, 255, 255, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.84);
+            --ink: #17212b;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 8% 5%, rgba(188, 229, 222, 0.58), transparent 30%),
+                radial-gradient(circle at 92% 84%, rgba(201, 220, 246, 0.68), transparent 38%),
+                #eef4f6;
+            background-attachment: fixed;
+            color: var(--ink);
+        }
+
+        nav,
+        .product-card,
+        .cart-sidebar,
+        .floating-cart-btn {
+            background: var(--glass-white);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 14px 34px rgba(43, 67, 82, 0.12), inset 0 1px rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(22px) saturate(130%);
+            -webkit-backdrop-filter: blur(22px) saturate(130%);
+        }
+
+        nav {
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+        }
+
+        .floating-cart-btn,
+        .add-to-cart-btn,
+        .buy-now-btn,
+        .checkout-btn {
+            background: #17212b;
+            box-shadow: 0 10px 22px rgba(23, 33, 43, 0.22);
+        }
+
+        .add-to-cart-btn {
+            color: #ffffff;
+            border-color: #17212b;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #2b4050;
+            border-color: #2b4050;
+        }
+
+        .product-card:hover {
+            border-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 20px 42px rgba(43, 67, 82, 0.18), inset 0 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .product-info {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.42);
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
     </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navbar -->
@@ -1021,11 +1088,12 @@
                         <button class="qty-btn" onclick="increaseQty(event)">+</button>
                     </div>
                     <div class="product-actions">
-                        <button class="add-to-cart-btn" onclick="addToCart(event, ${product.id})">Add to Cart</button>
+                        <button type="button" class="add-to-cart-btn">Add to Cart</button>
                         <a class="buy-now-btn" href="https://forms.gle/XK9JMRk2TR64xfDS6" target="_blank" rel="noopener noreferrer">Buy Now</a>
                     </div>
                 </div>
             `;
+            card.querySelector('.add-to-cart-btn').addEventListener('click', event => addToCart(event, product.id, card));
             return card;
         }
 
@@ -1041,10 +1109,16 @@
         }
 
         // Add to Cart
-        function addToCart(e, productId) {
+        function addToCart(e, productId, card) {
             const product = products.find(p => p.id === productId);
-            const qtyInput = e.target.parentElement.parentElement.querySelector('.qty-input');
-            const quantity = parseInt(qtyInput.value);
+            const productCard = card || e.currentTarget.closest('.product-card');
+            const qtyInput = productCard ? productCard.querySelector('.qty-input') : null;
+            const quantity = Math.max(1, Math.min(99, Number.parseInt(qtyInput?.value, 10) || 1));
+
+            if (!product || !qtyInput) {
+                showNotification('Unable to add this item');
+                return;
+            }
 
             const existingItem = cart.find(item => item.id === productId);
             if (existingItem) {
@@ -1057,7 +1131,7 @@
             }
 
             updateCart();
-            qtyInput.value = 1;
+            qtyInput.value = '1';
             showNotification('Added to cart!');
         }
 

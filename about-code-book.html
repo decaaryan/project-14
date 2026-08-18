@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Project Hub Nepal - Codes & Books | ProjectHubNP</title>
-    <meta name="description" content="Learn about Project Hub Nepal's mission to provide quality coding books and Arduino project codes. Discover why ProjectHubNP is Nepal's trusted electronics learning platform.">
-    <meta name="keywords" content="Project Hub Nepal about, ProjectHubNP codes, coding books Nepal, Arduino tutorials, electronics education, Project Hub information">
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+    <meta name="description" content="Learn about Project Hub Nepal, ProjectHubNP and Project Hub NP, including Arduino project codes, coding books, e-books, robotics guides, IoT resources, and upcoming online courses.">
+    <meta name="keywords" content="Project Hub Nepal, Projecthub Nepal, ProjectHub Nepal, project hub nepal, projecthub nepal, PROJECT HUB NEPAL, ProjectHubNP, projecthubnp, project hub np, Project Hub NP, ProjectHub NP, projecthub np, Project Hub Nepal official, ProjectHub Nepal official, ProjectHubNP Nepal, Project Hub Nepal website, Project Hub Nepal about, ProjectHubNP codes, ProjectHubNP coding books, Project Hub Nepal coding books, Project Hub NP resources, coding books Nepal, Arduino tutorials Nepal, Arduino programming Nepal, robotics guides Nepal, IoT fundamentals Nepal, e-books Nepal, electronics education Nepal, robotics courses Nepal, IoT courses Nepal, embedded systems courses Nepal, AI projects Nepal, Project Hub Nepal resources">
     <meta name="author" content="Project Hub Nepal">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://www.projecthub.com.np/about-code-book.html">
@@ -616,7 +617,74 @@
                 font-size: 0.75rem;
             }
         }
+        :root {
+            --glass-white: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.82);
+            --ink: #17212b;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 6%, rgba(188, 229, 222, 0.62), transparent 32%),
+                radial-gradient(circle at 90% 80%, rgba(201, 220, 246, 0.72), transparent 38%),
+                #eef4f6;
+            background-attachment: fixed;
+            color: var(--ink);
+        }
+
+        nav,
+        .hero-section,
+        .info-card,
+        .coming-soon-card,
+        .map-section {
+            background: var(--glass-white);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 14px 34px rgba(43, 67, 82, 0.11), inset 0 1px rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(22px) saturate(130%);
+            -webkit-backdrop-filter: blur(22px) saturate(130%);
+        }
+
+        .coming-soon-card {
+            color: var(--ink);
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .coming-soon-icon,
+        .coming-soon-title {
+            color: var(--ink);
+        }
+
+        .coming-soon-text {
+            color: #465866;
+        }
+
+        .coming-soon-badge {
+            background: #17212b;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.62);
+            box-shadow: 0 8px 18px rgba(23, 33, 43, 0.18);
+        }
+
+        nav {
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+        }
+
+        .info-card:hover,
+        .coming-soon-card:hover {
+            border-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 20px 42px rgba(43, 67, 82, 0.17), inset 0 1px rgba(255, 255, 255, 0.95);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.42);
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
     </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navbar -->
